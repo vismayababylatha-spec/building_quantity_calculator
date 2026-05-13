@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Material Quantity Calculator</h2>
+<form method="post">
+    <input type="number" step="any" name="length" placeholder="Length (m)" required>
+    <input type="number" step="any" name="width" placeholder="Width (m)" required>
+    <input type="number" step="any" name="height" placeholder="Height (m)" required>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<h3>Results</h3>
+<ul>
+    <li>Concrete Volume: {{ result.volume }} m³</li>
+    <li>Cement: {{ result.cement }} bags</li>
+    <li>Sand: {{ result.sand }} m³</li>
+    <li>Aggregate: {{ result.aggregate }} m³</li>
+    <li>Bricks: {{ result.bricks }}</li>
+    <li>Steel: {{ result.steel }} kg</li>
+</ul>
+{% endif %}
+{% endblock %}

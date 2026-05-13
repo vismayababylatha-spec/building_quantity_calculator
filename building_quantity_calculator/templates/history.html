@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Calculation History</h2>
+<table>
+<tr>
+    <th>Date</th><th>L</th><th>W</th><th>H</th>
+    <th>Cement</th><th>Sand</th><th>Aggregate</th><th>Bricks</th><th>Steel</th>
+</tr>
+{% for row in rows %}
+<tr>
+    <td>{{ row['created_at'] }}</td>
+    <td>{{ row['length'] }}</td>
+    <td>{{ row['width'] }}</td>
+    <td>{{ row['height'] }}</td>
+    <td>{{ row['cement'] }}</td>
+    <td>{{ row['sand'] }}</td>
+    <td>{{ row['aggregate'] }}</td>
+    <td>{{ row['bricks'] }}</td>
+    <td>{{ row['steel'] }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
